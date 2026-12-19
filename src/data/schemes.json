@@ -1,0 +1,2164 @@
+{
+  "version": "2026-12-19",
+  "disclaimer": {
+    "en": "Guidance only, not a government decision. Rules are simplified from official sources; confirm at the official office or your CSC centre.",
+    "hi": "यह केवल मार्गदर्शन है, सरकारी निर्णय नहीं। नियम आधिकारिक स्रोतों से सरल किए गए हैं; आधिकारिक कार्यालय या CSC केंद्र पर पुष्टि करें।",
+    "mr": "हे फक्त मार्गदर्शन आहे, सरकारी निर्णय नाही. नियम अधिकृत स्रोतांवरून सोपे केले आहेत; अधिकृत कार्यालय किंवा CSC केंद्रात खात्री करा."
+  },
+  "profileFields": {
+    "state": "string, full state name in English, e.g. 'Maharashtra'",
+    "district": "string",
+    "areaType": "'rural' | 'urban'",
+    "age": "number (years)",
+    "gender": "'female' | 'male' | 'other'",
+    "occupation": "string",
+    "isFarmer": "boolean",
+    "landHoldingHectares": "number (1 acre = 0.405 ha)",
+    "annualHouseholdIncomeINR": "number",
+    "monthlyIncomeINR": "number, the person's own income",
+    "socialCategory": "'General' | 'OBC' | 'SC' | 'ST'",
+    "isWidow": "boolean",
+    "hasDisability": "boolean",
+    "disabilityPercent": "number",
+    "rationCardType": "'none' | 'APL' | 'PHH' | 'BPL' | 'AAY'",
+    "numberOfChildren": "number",
+    "childrenAges": "number[]",
+    "numberOfDaughtersUnder10": "number",
+    "isPregnantOrLactating": "boolean",
+    "hasPuccaHouse": "boolean",
+    "hasLPGConnection": "boolean",
+    "hasBankAccount": "boolean",
+    "isIncomeTaxPayer": "boolean",
+    "isGovernmentEmployee": "boolean (self or family member)",
+    "isEPFOorESICorNPSMember": "boolean",
+    "isStreetVendor": "boolean",
+    "isTraditionalArtisan": "boolean",
+    "householdBreadwinnerDiedRecently": "boolean",
+    "wantsToStartBusiness": "boolean"
+  },
+  "schemes": [
+    {
+      "id": "pm-kisan",
+      "name": {
+        "en": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+        "hi": "पीएम-किसान (प्रधानमंत्री किसान सम्मान निधि)",
+        "mr": "पीएम-किसान (प्रधानमंत्री किसान सन्मान निधी)"
+      },
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "benefit": {
+        "en": "₹6,000 a year, paid in three instalments of ₹2,000 directly to your bank account.",
+        "hi": "₹6,000 प्रति वर्ष, ₹2,000 की तीन किश्तों में सीधे बैंक खाते में।",
+        "mr": "वर्षाला ₹6,000, ₹2,000 च्या तीन हप्त्यांत थेट बँक खात्यात."
+      },
+      "officialUrl": "https://pmkisan.gov.in/",
+      "rules": [
+        {
+          "field": "isFarmer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You are a farmer.",
+            "hi": "आप किसान हैं।",
+            "mr": "तुम्ही शेतकरी आहात."
+          }
+        },
+        {
+          "field": "landHoldingHectares",
+          "op": "greaterThan",
+          "value": 0,
+          "reason": {
+            "en": "You own cultivable land in your name.",
+            "hi": "आपके नाम पर खेती योग्य जमीन है।",
+            "mr": "तुमच्या नावावर लागवडीयोग्य जमीन आहे."
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "isIncomeTaxPayer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Income tax payers are not eligible.",
+            "hi": "आयकर दाता पात्र नहीं हैं।",
+            "mr": "आयकर भरणारे पात्र नाहीत."
+          }
+        },
+        {
+          "field": "isGovernmentEmployee",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Government employees (and in some schemes their families) are not eligible.",
+            "hi": "सरकारी कर्मचारी (और कुछ योजनाओं में उनके परिवार) पात्र नहीं हैं।",
+            "mr": "सरकारी कर्मचारी (आणि काही योजनांमध्ये त्यांचे कुटुंब) पात्र नाहीत."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Also excluded: pensioners getting ₹10,000+ a month, registered professionals (doctors, lawyers, engineers, CAs, architects) and constitutional post holders. e-KYC is required.",
+        "hi": "इन्हें भी बाहर रखा गया है: ₹10,000+ मासिक पेंशन वाले, पंजीकृत पेशेवर (डॉक्टर, वकील, इंजीनियर, CA, आर्किटेक्ट) और संवैधानिक पदधारी। e-KYC जरूरी है।",
+        "mr": "यांनाही वगळले आहे: ₹10,000+ मासिक पेन्शन घेणारे, नोंदणीकृत व्यावसायिक (डॉक्टर, वकील, अभियंता, CA, आर्किटेक्ट) आणि घटनात्मक पदधारक. e-KYC आवश्यक आहे."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar card",
+          "Land ownership record (7/12, khatauni)",
+          "Bank account linked to Aadhaar"
+        ],
+        "hi": [
+          "आधार कार्ड",
+          "भूमि स्वामित्व रिकॉर्ड (खतौनी/7-12)",
+          "आधार से जुड़ा बैंक खाता"
+        ],
+        "mr": [
+          "आधार कार्ड",
+          "जमीन मालकी नोंद (7/12 उतारा)",
+          "आधारशी जोडलेले बँक खाते"
+        ]
+      },
+      "sources": [
+        "https://pmkisan.gov.in/Documents/RevisedFAQ.pdf",
+        "https://myscheme.gov.in/schemes/pm-kisan"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-kmy",
+      "name": {
+        "en": "PM Kisan Maandhan Yojana (farmer pension)",
+        "hi": "प्रधानमंत्री किसान मानधन योजना (किसान पेंशन)",
+        "mr": "प्रधानमंत्री किसान मानधन योजना (शेतकरी पेन्शन)"
+      },
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "benefit": {
+        "en": "₹3,000 a month pension after age 60. You pay ₹55–200 a month and the government matches it.",
+        "hi": "60 वर्ष के बाद ₹3,000 मासिक पेंशन। आप ₹55–200 मासिक देते हैं और सरकार बराबर राशि देती है।",
+        "mr": "60 वर्षांनंतर दरमहा ₹3,000 पेन्शन. तुम्ही दरमहा ₹55–200 भरता आणि सरकार तेवढीच रक्कम भरते."
+      },
+      "officialUrl": "https://maandhan.in/",
+      "rules": [
+        {
+          "field": "isFarmer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You are a farmer.",
+            "hi": "आप किसान हैं।",
+            "mr": "तुम्ही शेतकरी आहात."
+          }
+        },
+        {
+          "field": "landHoldingHectares",
+          "op": "greaterThan",
+          "value": 0,
+          "reason": {
+            "en": "You own cultivable land.",
+            "hi": "आपके पास खेती योग्य जमीन है।",
+            "mr": "तुमच्याकडे लागवडीयोग्य जमीन आहे."
+          }
+        },
+        {
+          "field": "landHoldingHectares",
+          "op": "lessThanOrEqual",
+          "value": 2,
+          "reason": {
+            "en": "Your land is up to 2 hectares (small or marginal farmer).",
+            "hi": "आपकी जमीन 2 हेक्टेयर तक है (लघु/सीमांत किसान)।",
+            "mr": "तुमची जमीन 2 हेक्टरपर्यंत आहे (अल्प/अत्यल्प भूधारक)."
+          }
+        },
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        },
+        {
+          "field": "age",
+          "op": "lessThanOrEqual",
+          "value": 40,
+          "reason": {
+            "en": "You are not older than 40 years.",
+            "hi": "आपकी उम्र 40 वर्ष से अधिक नहीं है।",
+            "mr": "तुमचे वय 40 वर्षांपेक्षा जास्त नाही."
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "isEPFOorESICorNPSMember",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Members of EPFO, ESIC or NPS are not eligible.",
+            "hi": "EPFO, ESIC या NPS के सदस्य पात्र नहीं हैं।",
+            "mr": "EPFO, ESIC किंवा NPS चे सदस्य पात्र नाहीत."
+          }
+        },
+        {
+          "field": "isIncomeTaxPayer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Income tax payers are not eligible.",
+            "hi": "आयकर दाता पात्र नहीं हैं।",
+            "mr": "आयकर भरणारे पात्र नाहीत."
+          }
+        },
+        {
+          "field": "isGovernmentEmployee",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Government employees (and in some schemes their families) are not eligible.",
+            "hi": "सरकारी कर्मचारी (और कुछ योजनाओं में उनके परिवार) पात्र नहीं हैं।",
+            "mr": "सरकारी कर्मचारी (आणि काही योजनांमध्ये त्यांचे कुटुंब) पात्र नाहीत."
+          }
+        }
+      ],
+      "documents": {
+        "en": [
+          "Aadhaar card",
+          "Savings bank account or PM-KISAN account",
+          "Land record"
+        ],
+        "hi": [
+          "आधार कार्ड",
+          "बचत खाता या पीएम-किसान खाता",
+          "भूमि रिकॉर्ड"
+        ],
+        "mr": [
+          "आधार कार्ड",
+          "बचत खाते किंवा पीएम-किसान खाते",
+          "जमीन नोंद"
+        ]
+      },
+      "sources": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc202499390501.pdf",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2309204"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pmfby",
+      "name": {
+        "en": "Pradhan Mantri Fasal Bima Yojana (crop insurance)",
+        "hi": "प्रधानमंत्री फसल बीमा योजना",
+        "mr": "प्रधानमंत्री पीक विमा योजना"
+      },
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "benefit": {
+        "en": "Low-cost crop insurance: you pay at most 2% (kharif), 1.5% (rabi) or 5% (commercial/horticulture crops) of the premium.",
+        "hi": "कम लागत वाला फसल बीमा: आप अधिकतम 2% (खरीफ), 1.5% (रबी) या 5% (व्यावसायिक/बागवानी) प्रीमियम देते हैं।",
+        "mr": "कमी खर्चाचा पीक विमा: तुम्ही जास्तीत जास्त 2% (खरीप), 1.5% (रब्बी) किंवा 5% (व्यावसायिक/फलोत्पादन) हप्ता भरता."
+      },
+      "officialUrl": "https://pmfby.gov.in/",
+      "rules": [
+        {
+          "field": "isFarmer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You are a farmer.",
+            "hi": "आप किसान हैं।",
+            "mr": "तुम्ही शेतकरी आहात."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Tenant farmers and sharecroppers are covered. Your crop and area must be notified by the state, and you must enrol before the season's cut-off date.",
+        "hi": "किरायेदार और बटाईदार किसान भी शामिल हैं। आपकी फसल और क्षेत्र राज्य द्वारा अधिसूचित होने चाहिए और मौसम की अंतिम तिथि से पहले नामांकन करना होगा।",
+        "mr": "भाडेकरू आणि वाटेकरी शेतकरीही पात्र आहेत. तुमचे पीक व क्षेत्र राज्याने अधिसूचित केलेले असावे आणि हंगामाच्या अंतिम तारखेपूर्वी नोंदणी करावी."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar card",
+          "Land record or tenancy/sowing certificate",
+          "Bank passbook"
+        ],
+        "hi": [
+          "आधार कार्ड",
+          "भूमि रिकॉर्ड या बटाई/बुवाई प्रमाणपत्र",
+          "बैंक पासबुक"
+        ],
+        "mr": [
+          "आधार कार्ड",
+          "जमीन नोंद किंवा भाडेपट्टा/पेरणी प्रमाणपत्र",
+          "बँक पासबुक"
+        ]
+      },
+      "sources": [
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc_9735_20260829_18493301.pdf"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "kcc",
+      "name": {
+        "en": "Kisan Credit Card",
+        "hi": "किसान क्रेडिट कार्ड",
+        "mr": "किसान क्रेडिट कार्ड"
+      },
+      "ministry": "Ministry of Agriculture and Farmers Welfare",
+      "benefit": {
+        "en": "Easy crop loans at 7% interest, with 3% off for repaying on time (on loans up to ₹3 lakh).",
+        "hi": "7% ब्याज पर आसान फसल ऋण, समय पर चुकाने पर 3% छूट (₹3 लाख तक के ऋण पर)।",
+        "mr": "7% व्याजाने सुलभ पीक कर्ज, वेळेवर परतफेड केल्यास 3% सवलत (₹3 लाखांपर्यंतच्या कर्जावर)."
+      },
+      "officialUrl": "https://myscheme.gov.in/schemes/kcc",
+      "rules": [
+        {
+          "field": "isFarmer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You are a farmer.",
+            "hi": "आप किसान हैं।",
+            "mr": "तुम्ही शेतकरी आहात."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Owner farmers, tenant farmers, oral lessees, sharecroppers and farmer groups (SHGs/JLGs) can apply at any bank.",
+        "hi": "मालिक किसान, किरायेदार, मौखिक पट्टेदार, बटाईदार और किसान समूह (SHG/JLG) किसी भी बैंक में आवेदन कर सकते हैं।",
+        "mr": "मालक शेतकरी, भाडेकरू, तोंडी भाडेपट्टेदार, वाटेकरी आणि शेतकरी गट (SHG/JLG) कोणत्याही बँकेत अर्ज करू शकतात."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar card",
+          "Land record or tenancy proof",
+          "Passport-size photo"
+        ],
+        "hi": [
+          "आधार कार्ड",
+          "भूमि रिकॉर्ड या पट्टे का प्रमाण",
+          "पासपोर्ट साइज फोटो"
+        ],
+        "mr": [
+          "आधार कार्ड",
+          "जमीन नोंद किंवा भाडेपट्ट्याचा पुरावा",
+          "पासपोर्ट आकाराचा फोटो"
+        ]
+      },
+      "sources": [
+        "https://myscheme.gov.in/schemes/kcc",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/mar/doc2026311819801.pdf"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pmay-g",
+      "name": {
+        "en": "Pradhan Mantri Awaas Yojana – Gramin (rural housing)",
+        "hi": "प्रधानमंत्री आवास योजना – ग्रामीण",
+        "mr": "प्रधानमंत्री आवास योजना – ग्रामीण"
+      },
+      "ministry": "Ministry of Rural Development",
+      "benefit": {
+        "en": "Financial help to build a pucca house with basic facilities, plus wage support under MGNREGS for building it.",
+        "hi": "बुनियादी सुविधाओं वाला पक्का घर बनाने के लिए आर्थिक सहायता, साथ ही मनरेगा से मजदूरी सहायता।",
+        "mr": "मूलभूत सुविधांसह पक्के घर बांधण्यासाठी आर्थिक मदत, तसेच मनरेगाअंतर्गत मजुरी मदत."
+      },
+      "officialUrl": "https://pmayg.nic.in/",
+      "rules": [
+        {
+          "field": "areaType",
+          "op": "equals",
+          "value": "rural",
+          "reason": {
+            "en": "You live in a rural area.",
+            "hi": "आप ग्रामीण क्षेत्र में रहते हैं।",
+            "mr": "तुम्ही ग्रामीण भागात राहता."
+          }
+        },
+        {
+          "field": "hasPuccaHouse",
+          "op": "equals",
+          "value": false,
+          "reason": {
+            "en": "Your family does not have a pucca house.",
+            "hi": "आपके परिवार के पास पक्का घर नहीं है।",
+            "mr": "तुमच्या कुटुंबाकडे पक्के घर नाही."
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "annualHouseholdIncomeINR",
+          "op": "greaterThan",
+          "value": 180000,
+          "reason": {
+            "en": "Households earning more than ₹15,000 a month are excluded.",
+            "hi": "₹15,000 प्रति माह से अधिक कमाने वाले परिवार बाहर हैं।",
+            "mr": "दरमहा ₹15,000 पेक्षा जास्त उत्पन्न असलेली कुटुंबे वगळली आहेत."
+          }
+        },
+        {
+          "field": "isIncomeTaxPayer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Income tax payers are not eligible.",
+            "hi": "आयकर दाता पात्र नहीं हैं।",
+            "mr": "आयकर भरणारे पात्र नाहीत."
+          }
+        },
+        {
+          "field": "isGovernmentEmployee",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Government employees (and in some schemes their families) are not eligible.",
+            "hi": "सरकारी कर्मचारी (और कुछ योजनाओं में उनके परिवार) पात्र नहीं हैं।",
+            "mr": "सरकारी कर्मचारी (आणि काही योजनांमध्ये त्यांचे कुटुंब) पात्र नाहीत."
+          }
+        }
+      ],
+      "listCheck": {
+        "en": "Selection is from the Awaas+ survey list verified by the Gram Sabha. Ask your Gram Panchayat whether your name is on it.",
+        "hi": "चयन ग्राम सभा द्वारा सत्यापित आवास+ सूची से होता है। अपनी ग्राम पंचायत से पूछें कि आपका नाम सूची में है या नहीं।",
+        "mr": "निवड ग्रामसभेने पडताळलेल्या आवास+ यादीतून होते. तुमचे नाव यादीत आहे का ते ग्रामपंचायतीत विचारा."
+      },
+      "notes": {
+        "en": "Families with 2.5+ acres of irrigated land or 5+ acres of unirrigated land are also excluded.",
+        "hi": "2.5 एकड़ से अधिक सिंचित या 5 एकड़ से अधिक असिंचित भूमि वाले परिवार भी बाहर हैं।",
+        "mr": "2.5 एकरपेक्षा जास्त बागायती किंवा 5 एकरपेक्षा जास्त कोरडवाहू जमीन असलेली कुटुंबेही वगळली आहेत."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar card",
+          "Bank account",
+          "MGNREGS job card"
+        ],
+        "hi": [
+          "आधार कार्ड",
+          "बैंक खाता",
+          "मनरेगा जॉब कार्ड"
+        ],
+        "mr": [
+          "आधार कार्ड",
+          "बँक खाते",
+          "मनरेगा जॉब कार्ड"
+        ]
+      },
+      "sources": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2074713",
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=2101866"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pmay-u",
+      "name": {
+        "en": "Pradhan Mantri Awas Yojana – Urban 2.0",
+        "hi": "प्रधानमंत्री आवास योजना – शहरी 2.0",
+        "mr": "प्रधानमंत्री आवास योजना – शहरी 2.0"
+      },
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "benefit": {
+        "en": "Help to build, buy or rent a house: up to ₹2.5 lakh assistance, or an interest subsidy on a home loan, depending on the option.",
+        "hi": "घर बनाने, खरीदने या किराये के लिए सहायता: ₹2.5 लाख तक की सहायता या होम लोन पर ब्याज सब्सिडी।",
+        "mr": "घर बांधणे, खरेदी किंवा भाड्याने घेण्यासाठी मदत: ₹2.5 लाखांपर्यंत मदत किंवा गृहकर्जावर व्याज अनुदान."
+      },
+      "officialUrl": "https://pmaymis.gov.in/PMAYMIS2_2024/",
+      "rules": [
+        {
+          "field": "areaType",
+          "op": "equals",
+          "value": "urban",
+          "reason": {
+            "en": "You live in an urban area.",
+            "hi": "आप शहरी क्षेत्र में रहते हैं।",
+            "mr": "तुम्ही शहरी भागात राहता."
+          }
+        },
+        {
+          "field": "hasPuccaHouse",
+          "op": "equals",
+          "value": false,
+          "reason": {
+            "en": "No one in your family owns a pucca house anywhere in India.",
+            "hi": "आपके परिवार के किसी सदस्य के पास भारत में कहीं पक्का घर नहीं है।",
+            "mr": "तुमच्या कुटुंबातील कोणाचेही भारतात कुठेही पक्के घर नाही."
+          }
+        },
+        {
+          "field": "annualHouseholdIncomeINR",
+          "op": "lessThanOrEqual",
+          "value": 900000,
+          "reason": {
+            "en": "Your household income is up to ₹9 lakh a year (EWS/LIG/MIG).",
+            "hi": "आपकी पारिवारिक आय ₹9 लाख प्रति वर्ष तक है (EWS/LIG/MIG)।",
+            "mr": "तुमचे कौटुंबिक उत्पन्न वर्षाला ₹9 लाखांपर्यंत आहे (EWS/LIG/MIG)."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Income groups: EWS up to ₹3 lakh, LIG ₹3–6 lakh, MIG ₹6–9 lakh. Some options are only for EWS.",
+        "hi": "आय वर्ग: EWS ₹3 लाख तक, LIG ₹3–6 लाख, MIG ₹6–9 लाख। कुछ विकल्प केवल EWS के लिए हैं।",
+        "mr": "उत्पन्न गट: EWS ₹3 लाखांपर्यंत, LIG ₹3–6 लाख, MIG ₹6–9 लाख. काही पर्याय फक्त EWS साठी आहेत."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar of all family members",
+          "Aadhaar-linked bank account",
+          "Income proof",
+          "Caste certificate (if SC/ST/OBC)"
+        ],
+        "hi": [
+          "परिवार के सभी सदस्यों का आधार",
+          "आधार से जुड़ा बैंक खाता",
+          "आय प्रमाण",
+          "जाति प्रमाणपत्र (SC/ST/OBC हो तो)"
+        ],
+        "mr": [
+          "कुटुंबातील सर्वांचे आधार",
+          "आधारशी जोडलेले बँक खाते",
+          "उत्पन्नाचा पुरावा",
+          "जात प्रमाणपत्र (SC/ST/OBC असल्यास)"
+        ]
+      },
+      "sources": [
+        "https://pmaymis.gov.in/PMAYMIS2_2024/faq.html",
+        "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/aug/doc2024810372701.pdf"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-jay",
+      "name": {
+        "en": "Ayushman Bharat PM-JAY (health cover)",
+        "hi": "आयुष्मान भारत पीएम-जेएवाई (स्वास्थ्य बीमा)",
+        "mr": "आयुष्मान भारत पीएम-जेएवाय (आरोग्य संरक्षण)"
+      },
+      "ministry": "Ministry of Health and Family Welfare",
+      "benefit": {
+        "en": "Free hospital treatment up to ₹5 lakh per family per year at empanelled hospitals.",
+        "hi": "सूचीबद्ध अस्पतालों में प्रति परिवार प्रति वर्ष ₹5 लाख तक मुफ्त इलाज।",
+        "mr": "सूचीबद्ध रुग्णालयांत प्रति कुटुंब दरवर्षी ₹5 लाखांपर्यंत मोफत उपचार."
+      },
+      "officialUrl": "https://beneficiary.nha.gov.in/",
+      "rules": [
+        {
+          "field": "rationCardType",
+          "op": "in",
+          "value": [
+            "BPL",
+            "PHH",
+            "AAY"
+          ],
+          "reason": {
+            "en": "Your household is below the poverty line (BPL/priority/Antyodaya ration card).",
+            "hi": "आपका परिवार गरीबी रेखा से नीचे है (BPL/प्राथमिकता/अंत्योदय राशन कार्ड)।",
+            "mr": "तुमचे कुटुंब दारिद्र्यरेषेखाली आहे (BPL/प्राधान्य/अंत्योदय रेशन कार्ड)."
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "isIncomeTaxPayer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Income tax payers are not eligible.",
+            "hi": "आयकर दाता पात्र नहीं हैं।",
+            "mr": "आयकर भरणारे पात्र नाहीत."
+          }
+        }
+      ],
+      "listCheck": {
+        "en": "Eligibility is based on the SECC 2011 list and other government lists. Check your name with 'Am I Eligible' on the PM-JAY portal or at a CSC.",
+        "hi": "पात्रता SECC 2011 सूची और अन्य सरकारी सूचियों पर आधारित है। PM-JAY पोर्टल के 'Am I Eligible' या CSC पर अपना नाम जांचें।",
+        "mr": "पात्रता SECC 2011 यादी व इतर सरकारी यादींवर आधारित आहे. PM-JAY पोर्टलवरील 'Am I Eligible' किंवा CSC वर तुमचे नाव तपासा."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar card",
+          "Ration card"
+        ],
+        "hi": [
+          "आधार कार्ड",
+          "राशन कार्ड"
+        ],
+        "mr": [
+          "आधार कार्ड",
+          "रेशन कार्ड"
+        ]
+      },
+      "sources": [
+        "https://nha.gov.in/PM-JAY",
+        "https://myscheme.gov.in/schemes/ab-pmjay"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "ayushman-vay-vandana",
+      "name": {
+        "en": "Ayushman Vay Vandana Card (health cover for 70+)",
+        "hi": "आयुष्मान वय वंदना कार्ड (70+ के लिए स्वास्थ्य बीमा)",
+        "mr": "आयुष्मान वय वंदना कार्ड (70+ साठी आरोग्य संरक्षण)"
+      },
+      "ministry": "Ministry of Health and Family Welfare",
+      "benefit": {
+        "en": "Free hospital treatment up to ₹5 lakh a year for senior citizens aged 70+, whatever their income.",
+        "hi": "70+ वर्ष के वरिष्ठ नागरिकों को आय की परवाह किए बिना ₹5 लाख प्रति वर्ष तक मुफ्त इलाज।",
+        "mr": "70+ वयाच्या ज्येष्ठ नागरिकांना उत्पन्नाचा विचार न करता वर्षाला ₹5 लाखांपर्यंत मोफत उपचार."
+      },
+      "officialUrl": "https://beneficiary.nha.gov.in/",
+      "rules": [
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 70,
+          "reason": {
+            "en": "You are at least 70 years old.",
+            "hi": "आपकी उम्र कम से कम 70 वर्ष है।",
+            "mr": "तुमचे वय किमान 70 वर्षे आहे."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Age is checked from Aadhaar, and Aadhaar e-KYC is needed. Families already in PM-JAY get an extra top-up for the senior member.",
+        "hi": "आयु आधार से जांची जाती है और आधार e-KYC जरूरी है। जो परिवार पहले से PM-JAY में हैं, उनके वरिष्ठ सदस्य को अतिरिक्त कवर मिलता है।",
+        "mr": "वय आधारवरून तपासले जाते आणि आधार e-KYC आवश्यक आहे. आधीच PM-JAY मध्ये असलेल्या कुटुंबातील ज्येष्ठ सदस्याला अतिरिक्त संरक्षण मिळते."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar card"
+        ],
+        "hi": [
+          "आधार कार्ड"
+        ],
+        "mr": [
+          "आधार कार्ड"
+        ]
+      },
+      "sources": [
+        "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2099545",
+        "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pmuy",
+      "name": {
+        "en": "Pradhan Mantri Ujjwala Yojana (free LPG connection)",
+        "hi": "प्रधानमंत्री उज्ज्वला योजना (मुफ्त LPG कनेक्शन)",
+        "mr": "प्रधानमंत्री उज्ज्वला योजना (मोफत LPG जोडणी)"
+      },
+      "ministry": "Ministry of Petroleum and Natural Gas",
+      "benefit": {
+        "en": "A deposit-free LPG connection in the woman's name, with financial support for the connection.",
+        "hi": "महिला के नाम पर बिना जमा राशि का LPG कनेक्शन, कनेक्शन के लिए आर्थिक सहायता के साथ।",
+        "mr": "महिलेच्या नावावर अनामत रकमेशिवाय LPG जोडणी, जोडणीसाठी आर्थिक मदतीसह."
+      },
+      "officialUrl": "https://pmuy.gov.in/",
+      "rules": [
+        {
+          "field": "gender",
+          "op": "equals",
+          "value": "female",
+          "reason": {
+            "en": "The scheme is for women.",
+            "hi": "यह योजना महिलाओं के लिए है।",
+            "mr": "ही योजना महिलांसाठी आहे."
+          }
+        },
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        },
+        {
+          "field": "hasLPGConnection",
+          "op": "equals",
+          "value": false,
+          "reason": {
+            "en": "No one in your household has an LPG connection.",
+            "hi": "आपके घर में किसी के पास LPG कनेक्शन नहीं है।",
+            "mr": "तुमच्या घरात कोणाकडेही LPG जोडणी नाही."
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "field": "rationCardType",
+              "op": "in",
+              "value": [
+                "BPL",
+                "PHH",
+                "AAY"
+              ],
+              "reason": {
+                "en": "Your household is below the poverty line (BPL/priority/Antyodaya ration card).",
+                "hi": "आपका परिवार गरीबी रेखा से नीचे है (BPL/प्राथमिकता/अंत्योदय राशन कार्ड)।",
+                "mr": "तुमचे कुटुंब दारिद्र्यरेषेखाली आहे (BPL/प्राधान्य/अंत्योदय रेशन कार्ड)."
+              }
+            },
+            {
+              "field": "socialCategory",
+              "op": "in",
+              "value": [
+                "SC",
+                "ST"
+              ],
+              "reason": {
+                "en": "You belong to a Scheduled Caste or Scheduled Tribe.",
+                "hi": "आप अनुसूचित जाति या जनजाति से हैं।",
+                "mr": "तुम्ही अनुसूचित जाती किंवा जमातीचे आहात."
+              }
+            }
+          ],
+          "reason": {
+            "en": "Your household is poor (BPL/Antyodaya card or SC/ST).",
+            "hi": "आपका परिवार गरीब है (BPL/अंत्योदय कार्ड या SC/ST)।",
+            "mr": "तुमचे कुटुंब गरीब आहे (BPL/अंत्योदय कार्ड किंवा SC/ST)."
+          },
+          "onFail": "maybe"
+        }
+      ],
+      "notes": {
+        "en": "Other poor households can apply with a simple deprivation declaration at the LPG distributor.",
+        "hi": "अन्य गरीब परिवार LPG वितरक के पास साधारण अभाव घोषणा देकर आवेदन कर सकते हैं।",
+        "mr": "इतर गरीब कुटुंबे LPG वितरकाकडे साधे वंचितता घोषणापत्र देऊन अर्ज करू शकतात."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar of applicant and family",
+          "Ration card",
+          "Bank account"
+        ],
+        "hi": [
+          "आवेदक और परिवार का आधार",
+          "राशन कार्ड",
+          "बैंक खाता"
+        ],
+        "mr": [
+          "अर्जदार व कुटुंबाचे आधार",
+          "रेशन कार्ड",
+          "बँक खाते"
+        ]
+      },
+      "sources": [
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=2082375",
+        "https://mopng.gov.in/files/marketing/lpg/75L-PMUY-SoP-10102023-(1).pdf"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pmgkay",
+      "name": {
+        "en": "PM Garib Kalyan Anna Yojana (free ration)",
+        "hi": "प्रधानमंत्री गरीब कल्याण अन्न योजना (मुफ्त राशन)",
+        "mr": "प्रधानमंत्री गरीब कल्याण अन्न योजना (मोफत रेशन)"
+      },
+      "ministry": "Department of Food and Public Distribution",
+      "benefit": {
+        "en": "Free food grains: 5 kg per person per month for priority households, 35 kg per month for Antyodaya households (until December 2028).",
+        "hi": "मुफ्त अनाज: प्राथमिकता परिवारों को प्रति व्यक्ति 5 किलो प्रति माह, अंत्योदय परिवारों को 35 किलो प्रति माह (दिसंबर 2028 तक)।",
+        "mr": "मोफत धान्य: प्राधान्य कुटुंबांना दरमहा प्रति व्यक्ती 5 किलो, अंत्योदय कुटुंबांना दरमहा 35 किलो (डिसेंबर 2028 पर्यंत)."
+      },
+      "officialUrl": "https://dfpd.gov.in/",
+      "rules": [
+        {
+          "field": "rationCardType",
+          "op": "in",
+          "value": [
+            "BPL",
+            "PHH",
+            "AAY"
+          ],
+          "reason": {
+            "en": "You have a priority (PHH/BPL) or Antyodaya ration card under NFSA.",
+            "hi": "आपके पास NFSA के तहत प्राथमिकता (PHH/BPL) या अंत्योदय राशन कार्ड है।",
+            "mr": "तुमच्याकडे NFSA अंतर्गत प्राधान्य (PHH/BPL) किंवा अंत्योदय रेशन कार्ड आहे."
+          }
+        }
+      ],
+      "notes": {
+        "en": "If you have no ration card, apply to your state food and civil supplies department. One Nation One Ration Card lets you collect anywhere.",
+        "hi": "राशन कार्ड न हो तो राज्य खाद्य एवं नागरिक आपूर्ति विभाग में आवेदन करें। वन नेशन वन राशन कार्ड से कहीं भी राशन ले सकते हैं।",
+        "mr": "रेशन कार्ड नसल्यास राज्याच्या अन्न व नागरी पुरवठा विभागाकडे अर्ज करा. वन नेशन वन रेशन कार्डमुळे कुठेही धान्य घेता येते."
+      },
+      "documents": {
+        "en": [
+          "Ration card",
+          "Aadhaar card"
+        ],
+        "hi": [
+          "राशन कार्ड",
+          "आधार कार्ड"
+        ],
+        "mr": [
+          "रेशन कार्ड",
+          "आधार कार्ड"
+        ]
+      },
+      "sources": [
+        "https://www.deccanherald.com/amp/story/india%2Fmodi-govt-extends-pmgkay-scheme-for-another-5-years-from-jan-1-2024-2789220"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "apy",
+      "name": {
+        "en": "Atal Pension Yojana",
+        "hi": "अटल पेंशन योजना",
+        "mr": "अटल पेन्शन योजना"
+      },
+      "ministry": "Ministry of Finance",
+      "benefit": {
+        "en": "A guaranteed pension of ₹1,000–5,000 a month after age 60, based on your contribution.",
+        "hi": "योगदान के आधार पर 60 वर्ष के बाद ₹1,000–5,000 मासिक गारंटीड पेंशन।",
+        "mr": "योगदानानुसार 60 वर्षांनंतर दरमहा ₹1,000–5,000 हमी पेन्शन."
+      },
+      "officialUrl": "https://myscheme.gov.in/schemes/apy",
+      "rules": [
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        },
+        {
+          "field": "age",
+          "op": "lessThanOrEqual",
+          "value": 40,
+          "reason": {
+            "en": "You are not older than 40 years.",
+            "hi": "आपकी उम्र 40 वर्ष से अधिक नहीं है।",
+            "mr": "तुमचे वय 40 वर्षांपेक्षा जास्त नाही."
+          }
+        },
+        {
+          "field": "hasBankAccount",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You have a savings bank or post office account.",
+            "hi": "आपके पास बचत बैंक या डाकघर खाता है।",
+            "mr": "तुमचे बचत बँक किंवा पोस्ट ऑफिस खाते आहे."
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "isIncomeTaxPayer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Anyone who is or has been an income tax payer cannot join (since 1 October 2022).",
+            "hi": "जो आयकर दाता है या रहा है, वह नहीं जुड़ सकता (1 अक्टूबर 2022 से)।",
+            "mr": "जे आयकरदाते आहेत किंवा होते ते सामील होऊ शकत नाहीत (1 ऑक्टोबर 2022 पासून)."
+          }
+        }
+      ],
+      "documents": {
+        "en": [
+          "Savings bank or post office account",
+          "Aadhaar card",
+          "Mobile number"
+        ],
+        "hi": [
+          "बचत बैंक या डाकघर खाता",
+          "आधार कार्ड",
+          "मोबाइल नंबर"
+        ],
+        "mr": [
+          "बचत बँक किंवा पोस्ट खाते",
+          "आधार कार्ड",
+          "मोबाईल नंबर"
+        ]
+      },
+      "sources": [
+        "https://myscheme.gov.in/schemes/apy",
+        "https://pfrda.org.in/web/pfrda/schemes/atal-pension-yojana-apy"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pmjjby",
+      "name": {
+        "en": "PM Jeevan Jyoti Bima Yojana (life insurance)",
+        "hi": "प्रधानमंत्री जीवन ज्योति बीमा योजना (जीवन बीमा)",
+        "mr": "प्रधानमंत्री जीवन ज्योती विमा योजना (जीवन विमा)"
+      },
+      "ministry": "Ministry of Finance",
+      "benefit": {
+        "en": "₹2 lakh life cover for death from any cause, for ₹436 a year auto-debited from your account.",
+        "hi": "किसी भी कारण से मृत्यु पर ₹2 लाख जीवन बीमा, खाते से ₹436 प्रति वर्ष कटौती पर।",
+        "mr": "कोणत्याही कारणाने मृत्यू झाल्यास ₹2 लाख जीवन विमा, खात्यातून वर्षाला ₹436 वजा होऊन."
+      },
+      "officialUrl": "https://www.jansuraksha.gov.in/",
+      "rules": [
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        },
+        {
+          "field": "age",
+          "op": "lessThanOrEqual",
+          "value": 50,
+          "reason": {
+            "en": "You are not older than 50 years.",
+            "hi": "आपकी उम्र 50 वर्ष से अधिक नहीं है।",
+            "mr": "तुमचे वय 50 वर्षांपेक्षा जास्त नाही."
+          }
+        },
+        {
+          "field": "hasBankAccount",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You have a savings bank or post office account.",
+            "hi": "आपके पास बचत बैंक या डाकघर खाता है।",
+            "mr": "तुमचे बचत बँक किंवा पोस्ट ऑफिस खाते आहे."
+          }
+        }
+      ],
+      "notes": {
+        "en": "If you join before 50, cover can continue up to age 55 with yearly renewal.",
+        "hi": "50 से पहले जुड़ने पर सालाना नवीनीकरण से कवर 55 वर्ष तक चल सकता है।",
+        "mr": "50 पूर्वी सामील झाल्यास वार्षिक नूतनीकरणाने संरक्षण 55 वर्षांपर्यंत चालू राहू शकते."
+      },
+      "documents": {
+        "en": [
+          "Bank or post office account",
+          "Aadhaar card",
+          "Consent-cum-declaration form"
+        ],
+        "hi": [
+          "बैंक या डाकघर खाता",
+          "आधार कार्ड",
+          "सहमति-सह-घोषणा फॉर्म"
+        ],
+        "mr": [
+          "बँक किंवा पोस्ट खाते",
+          "आधार कार्ड",
+          "संमती-नि-घोषणा फॉर्म"
+        ]
+      },
+      "sources": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259251",
+        "https://www.outlookmoney.com/amp/story/personal-finance/chhath-puja-2026-pmjjby-pmsby-insurance-benefits-eligibility-premium"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pmsby",
+      "name": {
+        "en": "PM Suraksha Bima Yojana (accident insurance)",
+        "hi": "प्रधानमंत्री सुरक्षा बीमा योजना (दुर्घटना बीमा)",
+        "mr": "प्रधानमंत्री सुरक्षा विमा योजना (अपघात विमा)"
+      },
+      "ministry": "Ministry of Finance",
+      "benefit": {
+        "en": "Up to ₹2 lakh for accidental death or disability, for ₹20 a year auto-debited from your account.",
+        "hi": "दुर्घटना में मृत्यु या विकलांगता पर ₹2 लाख तक, खाते से ₹20 प्रति वर्ष कटौती पर।",
+        "mr": "अपघाती मृत्यू किंवा अपंगत्वासाठी ₹2 लाखांपर्यंत, खात्यातून वर्षाला ₹20 वजा होऊन."
+      },
+      "officialUrl": "https://www.jansuraksha.gov.in/",
+      "rules": [
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        },
+        {
+          "field": "age",
+          "op": "lessThanOrEqual",
+          "value": 70,
+          "reason": {
+            "en": "You are not older than 70 years.",
+            "hi": "आपकी उम्र 70 वर्ष से अधिक नहीं है।",
+            "mr": "तुमचे वय 70 वर्षांपेक्षा जास्त नाही."
+          }
+        },
+        {
+          "field": "hasBankAccount",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You have a savings bank or post office account.",
+            "hi": "आपके पास बचत बैंक या डाकघर खाता है।",
+            "mr": "तुमचे बचत बँक किंवा पोस्ट ऑफिस खाते आहे."
+          }
+        }
+      ],
+      "documents": {
+        "en": [
+          "Bank or post office account",
+          "Aadhaar card",
+          "Consent-cum-declaration form"
+        ],
+        "hi": [
+          "बैंक या डाकघर खाता",
+          "आधार कार्ड",
+          "सहमति-सह-घोषणा फॉर्म"
+        ],
+        "mr": [
+          "बँक किंवा पोस्ट खाते",
+          "आधार कार्ड",
+          "संमती-नि-घोषणा फॉर्म"
+        ]
+      },
+      "sources": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2259251",
+        "https://www.outlookmoney.com/amp/story/personal-finance/chhath-puja-2026-pmjjby-pmsby-insurance-benefits-eligibility-premium"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-sym",
+      "name": {
+        "en": "PM Shram Yogi Maandhan (pension for unorganised workers)",
+        "hi": "प्रधानमंत्री श्रम योगी मानधन (असंगठित श्रमिक पेंशन)",
+        "mr": "प्रधानमंत्री श्रम योगी मानधन (असंघटित कामगार पेन्शन)"
+      },
+      "ministry": "Ministry of Labour and Employment",
+      "benefit": {
+        "en": "₹3,000 a month pension after age 60. You pay ₹55–200 a month and the government matches it.",
+        "hi": "60 वर्ष के बाद ₹3,000 मासिक पेंशन। आप ₹55–200 मासिक देते हैं और सरकार बराबर राशि देती है।",
+        "mr": "60 वर्षांनंतर दरमहा ₹3,000 पेन्शन. तुम्ही दरमहा ₹55–200 भरता आणि सरकार तेवढीच रक्कम भरते."
+      },
+      "officialUrl": "https://maandhan.in/",
+      "rules": [
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        },
+        {
+          "field": "age",
+          "op": "lessThanOrEqual",
+          "value": 40,
+          "reason": {
+            "en": "You are not older than 40 years.",
+            "hi": "आपकी उम्र 40 वर्ष से अधिक नहीं है।",
+            "mr": "तुमचे वय 40 वर्षांपेक्षा जास्त नाही."
+          }
+        },
+        {
+          "field": "monthlyIncomeINR",
+          "op": "lessThanOrEqual",
+          "value": 15000,
+          "reason": {
+            "en": "Your own income is ₹15,000 a month or less.",
+            "hi": "आपकी अपनी आय ₹15,000 प्रति माह या कम है।",
+            "mr": "तुमचे स्वतःचे उत्पन्न दरमहा ₹15,000 किंवा कमी आहे."
+          }
+        },
+        {
+          "field": "hasBankAccount",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You have a savings bank or post office account.",
+            "hi": "आपके पास बचत बैंक या डाकघर खाता है।",
+            "mr": "तुमचे बचत बँक किंवा पोस्ट ऑफिस खाते आहे."
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "isEPFOorESICorNPSMember",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Members of EPFO, ESIC or NPS are not eligible.",
+            "hi": "EPFO, ESIC या NPS के सदस्य पात्र नहीं हैं।",
+            "mr": "EPFO, ESIC किंवा NPS चे सदस्य पात्र नाहीत."
+          }
+        },
+        {
+          "field": "isIncomeTaxPayer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Income tax payers are not eligible.",
+            "hi": "आयकर दाता पात्र नहीं हैं।",
+            "mr": "आयकर भरणारे पात्र नाहीत."
+          }
+        }
+      ],
+      "documents": {
+        "en": [
+          "Aadhaar card",
+          "Savings bank or Jan Dhan account with IFSC"
+        ],
+        "hi": [
+          "आधार कार्ड",
+          "IFSC सहित बचत या जन धन खाता"
+        ],
+        "mr": [
+          "आधार कार्ड",
+          "IFSC सह बचत किंवा जन धन खाते"
+        ]
+      },
+      "sources": [
+        "https://labour.gov.in/brief-pm-sym",
+        "https://www.india.gov.in/spotlight/pradhanmantri-shram-yogi-maan-dhan-pm-sym-pension-scheme-unorganised-workers"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "e-shram",
+      "name": {
+        "en": "e-Shram card (registration for unorganised workers)",
+        "hi": "ई-श्रम कार्ड (असंगठित श्रमिकों का पंजीकरण)",
+        "mr": "ई-श्रम कार्ड (असंघटित कामगार नोंदणी)"
+      },
+      "ministry": "Ministry of Labour and Employment",
+      "benefit": {
+        "en": "A free lifelong worker ID (UAN) that links you to social security schemes such as PM-SYM, and to skilling and job portals.",
+        "hi": "मुफ्त आजीवन श्रमिक पहचान (UAN), जो आपको PM-SYM जैसी सामाजिक सुरक्षा योजनाओं और कौशल व रोजगार पोर्टलों से जोड़ती है।",
+        "mr": "मोफत आजीवन कामगार ओळख (UAN), जी तुम्हाला PM-SYM सारख्या सामाजिक सुरक्षा योजना आणि कौशल्य व रोजगार पोर्टलशी जोडते."
+      },
+      "officialUrl": "https://eshram.gov.in/",
+      "rules": [
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 16,
+          "reason": {
+            "en": "You are at least 16 years old.",
+            "hi": "आपकी उम्र कम से कम 16 वर्ष है।",
+            "mr": "तुमचे वय किमान 16 वर्षे आहे."
+          }
+        },
+        {
+          "field": "age",
+          "op": "lessThanOrEqual",
+          "value": 59,
+          "reason": {
+            "en": "You are not older than 59 years.",
+            "hi": "आपकी उम्र 59 वर्ष से अधिक नहीं है।",
+            "mr": "तुमचे वय 59 वर्षांपेक्षा जास्त नाही."
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "isEPFOorESICorNPSMember",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Members of EPFO, ESIC or NPS are not eligible.",
+            "hi": "EPFO, ESIC या NPS के सदस्य पात्र नहीं हैं।",
+            "mr": "EPFO, ESIC किंवा NPS चे सदस्य पात्र नाहीत."
+          }
+        },
+        {
+          "field": "isIncomeTaxPayer",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Income tax payers are not eligible.",
+            "hi": "आयकर दाता पात्र नहीं हैं।",
+            "mr": "आयकर भरणारे पात्र नाहीत."
+          }
+        }
+      ],
+      "documents": {
+        "en": [
+          "Aadhaar number",
+          "Mobile number linked to Aadhaar",
+          "Bank account with IFSC"
+        ],
+        "hi": [
+          "आधार नंबर",
+          "आधार से जुड़ा मोबाइल नंबर",
+          "IFSC सहित बैंक खाता"
+        ],
+        "mr": [
+          "आधार क्रमांक",
+          "आधारशी जोडलेला मोबाईल नंबर",
+          "IFSC सह बँक खाते"
+        ]
+      },
+      "sources": [
+        "https://eshram.gov.in/faqs",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2086193"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-vridhavastha-pension",
+      "name": {
+        "en": "PM Vridhavastha Pension Yojana (old-age pension, formerly IGNOAPS)",
+        "hi": "प्रधानमंत्री वृद्धावस्था पेंशन योजना (पूर्व में IGNOAPS)",
+        "mr": "प्रधानमंत्री वृद्धावस्था पेन्शन योजना (पूर्वीची IGNOAPS)"
+      },
+      "ministry": "Ministry of Rural Development",
+      "benefit": {
+        "en": "Monthly pension: central share ₹200 (age 60–79) or ₹500 (80+). Most states add more.",
+        "hi": "मासिक पेंशन: केंद्रीय हिस्सा ₹200 (60–79 वर्ष) या ₹500 (80+)। अधिकतर राज्य और राशि जोड़ते हैं।",
+        "mr": "मासिक पेन्शन: केंद्राचा हिस्सा ₹200 (60–79 वर्षे) किंवा ₹500 (80+). बहुतेक राज्ये अधिक रक्कम देतात."
+      },
+      "officialUrl": "https://nsap.nic.in/",
+      "rules": [
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 60,
+          "reason": {
+            "en": "You are at least 60 years old.",
+            "hi": "आपकी उम्र कम से कम 60 वर्ष है।",
+            "mr": "तुमचे वय किमान 60 वर्षे आहे."
+          }
+        },
+        {
+          "field": "rationCardType",
+          "op": "in",
+          "value": [
+            "BPL",
+            "PHH",
+            "AAY"
+          ],
+          "reason": {
+            "en": "Your household is below the poverty line (BPL/priority/Antyodaya ration card).",
+            "hi": "आपका परिवार गरीबी रेखा से नीचे है (BPL/प्राथमिकता/अंत्योदय राशन कार्ड)।",
+            "mr": "तुमचे कुटुंब दारिद्र्यरेषेखाली आहे (BPL/प्राधान्य/अंत्योदय रेशन कार्ड)."
+          }
+        }
+      ],
+      "documents": {
+        "en": [
+          "Age proof",
+          "BPL certificate or ration card",
+          "Bank account",
+          "Aadhaar card"
+        ],
+        "hi": [
+          "आयु प्रमाण",
+          "BPL प्रमाणपत्र या राशन कार्ड",
+          "बैंक खाता",
+          "आधार कार्ड"
+        ],
+        "mr": [
+          "वयाचा पुरावा",
+          "BPL प्रमाणपत्र किंवा रेशन कार्ड",
+          "बँक खाते",
+          "आधार कार्ड"
+        ]
+      },
+      "sources": [
+        "https://www.govtschemes.in/sites/default/files/2026-10/PIB%20Press%20Release.pdf",
+        "https://eparlib.nic.in/bitstream/123456789/2978407/1/AU1310_gQh2hv.pdf"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-vidhawa-pension",
+      "name": {
+        "en": "PM Vidhawa Pension Yojana (widow pension, formerly IGNWPS)",
+        "hi": "प्रधानमंत्री विधवा पेंशन योजना (पूर्व में IGNWPS)",
+        "mr": "प्रधानमंत्री विधवा पेन्शन योजना (पूर्वीची IGNWPS)"
+      },
+      "ministry": "Ministry of Rural Development",
+      "benefit": {
+        "en": "Monthly pension: central share ₹300. Most states add more.",
+        "hi": "मासिक पेंशन: केंद्रीय हिस्सा ₹300। अधिकतर राज्य और राशि जोड़ते हैं।",
+        "mr": "मासिक पेन्शन: केंद्राचा हिस्सा ₹300. बहुतेक राज्ये अधिक रक्कम देतात."
+      },
+      "officialUrl": "https://nsap.nic.in/",
+      "rules": [
+        {
+          "field": "gender",
+          "op": "equals",
+          "value": "female",
+          "reason": {
+            "en": "The scheme is for women.",
+            "hi": "यह योजना महिलाओं के लिए है।",
+            "mr": "ही योजना महिलांसाठी आहे."
+          }
+        },
+        {
+          "field": "isWidow",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You are a widow.",
+            "hi": "आप विधवा हैं।",
+            "mr": "तुम्ही विधवा आहात."
+          }
+        },
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 40,
+          "reason": {
+            "en": "You are at least 40 years old.",
+            "hi": "आपकी उम्र कम से कम 40 वर्ष है।",
+            "mr": "तुमचे वय किमान 40 वर्षे आहे."
+          }
+        },
+        {
+          "field": "age",
+          "op": "lessThanOrEqual",
+          "value": 79,
+          "reason": {
+            "en": "You are not older than 79 years.",
+            "hi": "आपकी उम्र 79 वर्ष से अधिक नहीं है।",
+            "mr": "तुमचे वय 79 वर्षांपेक्षा जास्त नाही."
+          }
+        },
+        {
+          "field": "rationCardType",
+          "op": "in",
+          "value": [
+            "BPL",
+            "PHH",
+            "AAY"
+          ],
+          "reason": {
+            "en": "Your household is below the poverty line (BPL/priority/Antyodaya ration card).",
+            "hi": "आपका परिवार गरीबी रेखा से नीचे है (BPL/प्राथमिकता/अंत्योदय राशन कार्ड)।",
+            "mr": "तुमचे कुटुंब दारिद्र्यरेषेखाली आहे (BPL/प्राधान्य/अंत्योदय रेशन कार्ड)."
+          }
+        }
+      ],
+      "documents": {
+        "en": [
+          "Husband's death certificate",
+          "Age proof",
+          "BPL certificate or ration card",
+          "Bank account",
+          "Aadhaar card"
+        ],
+        "hi": [
+          "पति का मृत्यु प्रमाणपत्र",
+          "आयु प्रमाण",
+          "BPL प्रमाणपत्र या राशन कार्ड",
+          "बैंक खाता",
+          "आधार कार्ड"
+        ],
+        "mr": [
+          "पतीचा मृत्यू दाखला",
+          "वयाचा पुरावा",
+          "BPL प्रमाणपत्र किंवा रेशन कार्ड",
+          "बँक खाते",
+          "आधार कार्ड"
+        ]
+      },
+      "sources": [
+        "https://www.govtschemes.in/sites/default/files/2026-10/PIB%20Press%20Release.pdf",
+        "https://meghalaya.gov.in/node/37326"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-divyangjan-pension",
+      "name": {
+        "en": "PM Divyangjan Pension Yojana (disability pension, formerly IGNDPS)",
+        "hi": "प्रधानमंत्री दिव्यांगजन पेंशन योजना (पूर्व में IGNDPS)",
+        "mr": "प्रधानमंत्री दिव्यांगजन पेन्शन योजना (पूर्वीची IGNDPS)"
+      },
+      "ministry": "Ministry of Rural Development",
+      "benefit": {
+        "en": "Monthly pension: central share ₹375 (up to age 79) or ₹625 (80+). Most states add more.",
+        "hi": "मासिक पेंशन: केंद्रीय हिस्सा ₹375 (79 वर्ष तक) या ₹625 (80+)। अधिकतर राज्य और राशि जोड़ते हैं।",
+        "mr": "मासिक पेन्शन: केंद्राचा हिस्सा ₹375 (79 वर्षांपर्यंत) किंवा ₹625 (80+). बहुतेक राज्ये अधिक रक्कम देतात."
+      },
+      "officialUrl": "https://nsap.nic.in/",
+      "rules": [
+        {
+          "field": "hasDisability",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You have a disability.",
+            "hi": "आप दिव्यांग हैं।",
+            "mr": "तुम्ही दिव्यांग आहात."
+          }
+        },
+        {
+          "field": "disabilityPercent",
+          "op": "greaterThanOrEqual",
+          "value": 40,
+          "reason": {
+            "en": "Your disability is 40% or more.",
+            "hi": "आपकी दिव्यांगता 40% या अधिक है।",
+            "mr": "तुमचे अपंगत्व 40% किंवा अधिक आहे."
+          }
+        },
+        {
+          "field": "rationCardType",
+          "op": "in",
+          "value": [
+            "BPL",
+            "PHH",
+            "AAY"
+          ],
+          "reason": {
+            "en": "Your household is below the poverty line (BPL/priority/Antyodaya ration card).",
+            "hi": "आपका परिवार गरीबी रेखा से नीचे है (BPL/प्राथमिकता/अंत्योदय राशन कार्ड)।",
+            "mr": "तुमचे कुटुंब दारिद्र्यरेषेखाली आहे (BPL/प्राधान्य/अंत्योदय रेशन कार्ड)."
+          }
+        }
+      ],
+      "notes": {
+        "en": "New rules approved on 14 October 2026 lowered the threshold from 80% to 40% and removed the minimum age of 18. States are rolling them out; until then your state may still apply the old rules.",
+        "hi": "14 अक्टूबर 2026 को स्वीकृत नए नियमों में सीमा 80% से घटाकर 40% की गई और न्यूनतम आयु 18 हटा दी गई। राज्य इन्हें लागू कर रहे हैं; तब तक पुराने नियम लागू हो सकते हैं।",
+        "mr": "14 ऑक्टोबर 2026 रोजी मंजूर नवीन नियमांनी मर्यादा 80% वरून 40% केली आणि किमान वय 18 काढून टाकले. राज्ये ते लागू करत आहेत; तोपर्यंत जुने नियम लागू असू शकतात."
+      },
+      "documents": {
+        "en": [
+          "Disability certificate or UDID card",
+          "BPL certificate or ration card",
+          "Bank account",
+          "Aadhaar card"
+        ],
+        "hi": [
+          "दिव्यांगता प्रमाणपत्र या UDID कार्ड",
+          "BPL प्रमाणपत्र या राशन कार्ड",
+          "बैंक खाता",
+          "आधार कार्ड"
+        ],
+        "mr": [
+          "अपंगत्व प्रमाणपत्र किंवा UDID कार्ड",
+          "BPL प्रमाणपत्र किंवा रेशन कार्ड",
+          "बँक खाते",
+          "आधार कार्ड"
+        ]
+      },
+      "sources": [
+        "https://www.govtschemes.in/sites/default/files/2026-10/PIB%20Press%20Release.pdf",
+        "https://ddindia.co.in/2026/10/cabinet-approves-rs-53428-crore-social-assistance-programme-expands-disability-pension-eligibility/"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-parivar-labh",
+      "name": {
+        "en": "PM Parivar Labh Yojana (family benefit, formerly NFBS)",
+        "hi": "प्रधानमंत्री परिवार लाभ योजना (पूर्व में NFBS)",
+        "mr": "प्रधानमंत्री परिवार लाभ योजना (पूर्वीची NFBS)"
+      },
+      "ministry": "Ministry of Rural Development",
+      "benefit": {
+        "en": "A one-time payment of ₹20,000 to a poor family when its main earning member dies.",
+        "hi": "गरीब परिवार के मुख्य कमाने वाले सदस्य की मृत्यु पर ₹20,000 की एकमुश्त सहायता।",
+        "mr": "गरीब कुटुंबातील मुख्य कमावत्या व्यक्तीचा मृत्यू झाल्यास ₹20,000 ची एकरकमी मदत."
+      },
+      "officialUrl": "https://nsap.nic.in/",
+      "rules": [
+        {
+          "field": "householdBreadwinnerDiedRecently",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Your family's main earning member has died.",
+            "hi": "आपके परिवार के मुख्य कमाने वाले सदस्य की मृत्यु हुई है।",
+            "mr": "तुमच्या कुटुंबातील मुख्य कमावत्या व्यक्तीचा मृत्यू झाला आहे."
+          }
+        },
+        {
+          "field": "rationCardType",
+          "op": "in",
+          "value": [
+            "BPL",
+            "PHH",
+            "AAY"
+          ],
+          "reason": {
+            "en": "Your household is below the poverty line (BPL/priority/Antyodaya ration card).",
+            "hi": "आपका परिवार गरीबी रेखा से नीचे है (BPL/प्राथमिकता/अंत्योदय राशन कार्ड)।",
+            "mr": "तुमचे कुटुंब दारिद्र्यरेषेखाली आहे (BPL/प्राधान्य/अंत्योदय रेशन कार्ड)."
+          }
+        }
+      ],
+      "notes": {
+        "en": "The person who died must have been within the working-age limit set in the guidelines (18–59 years). Apply soon after the death.",
+        "hi": "मृत व्यक्ति दिशानिर्देशों में तय कामकाजी आयु (18–59 वर्ष) में होना चाहिए। मृत्यु के बाद जल्द आवेदन करें।",
+        "mr": "मृत व्यक्ती मार्गदर्शक तत्त्वांतील कामाच्या वयात (18–59 वर्षे) असावी. मृत्यूनंतर लवकर अर्ज करा."
+      },
+      "documents": {
+        "en": [
+          "Death certificate",
+          "BPL certificate or ration card",
+          "Bank account of the new head of family"
+        ],
+        "hi": [
+          "मृत्यु प्रमाणपत्र",
+          "BPL प्रमाणपत्र या राशन कार्ड",
+          "परिवार के नए मुखिया का बैंक खाता"
+        ],
+        "mr": [
+          "मृत्यू दाखला",
+          "BPL प्रमाणपत्र किंवा रेशन कार्ड",
+          "कुटुंबाच्या नवीन प्रमुखाचे बँक खाते"
+        ]
+      },
+      "sources": [
+        "https://www.govtschemes.in/sites/default/files/2026-10/PIB%20Press%20Release.pdf",
+        "https://eparlib.nic.in/bitstream/123456789/2978407/1/AU1310_gQh2hv.pdf"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pmmvy",
+      "name": {
+        "en": "PM Matru Vandana Yojana (maternity benefit)",
+        "hi": "प्रधानमंत्री मातृ वंदना योजना (मातृत्व लाभ)",
+        "mr": "प्रधानमंत्री मातृ वंदना योजना (मातृत्व लाभ)"
+      },
+      "ministry": "Ministry of Women and Child Development",
+      "benefit": {
+        "en": "₹5,000 for the first child (two instalments), and ₹6,000 if the second child is a girl.",
+        "hi": "पहले बच्चे के लिए ₹5,000 (दो किश्तें), और दूसरी संतान बेटी होने पर ₹6,000।",
+        "mr": "पहिल्या अपत्यासाठी ₹5,000 (दोन हप्ते), आणि दुसरे अपत्य मुलगी असल्यास ₹6,000."
+      },
+      "officialUrl": "https://www.myscheme.gov.in/schemes/pmmvy",
+      "rules": [
+        {
+          "field": "gender",
+          "op": "equals",
+          "value": "female",
+          "reason": {
+            "en": "The scheme is for women.",
+            "hi": "यह योजना महिलाओं के लिए है।",
+            "mr": "ही योजना महिलांसाठी आहे."
+          }
+        },
+        {
+          "field": "isPregnantOrLactating",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You are pregnant or recently gave birth.",
+            "hi": "आप गर्भवती हैं या हाल ही में प्रसव हुआ है।",
+            "mr": "तुम्ही गर्भवती आहात किंवा नुकतीच प्रसूती झाली आहे."
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "field": "rationCardType",
+              "op": "in",
+              "value": [
+                "BPL",
+                "PHH",
+                "AAY"
+              ],
+              "reason": {
+                "en": "Your household is below the poverty line (BPL/priority/Antyodaya ration card).",
+                "hi": "आपका परिवार गरीबी रेखा से नीचे है (BPL/प्राथमिकता/अंत्योदय राशन कार्ड)।",
+                "mr": "तुमचे कुटुंब दारिद्र्यरेषेखाली आहे (BPL/प्राधान्य/अंत्योदय रेशन कार्ड)."
+              }
+            },
+            {
+              "field": "socialCategory",
+              "op": "in",
+              "value": [
+                "SC",
+                "ST"
+              ],
+              "reason": {
+                "en": "You belong to a Scheduled Caste or Scheduled Tribe.",
+                "hi": "आप अनुसूचित जाति या जनजाति से हैं।",
+                "mr": "तुम्ही अनुसूचित जाती किंवा जमातीचे आहात."
+              }
+            },
+            {
+              "field": "hasDisability",
+              "op": "equals",
+              "value": true,
+              "reason": {
+                "en": "You have a disability.",
+                "hi": "आप दिव्यांग हैं।",
+                "mr": "तुम्ही दिव्यांग आहात."
+              }
+            }
+          ],
+          "reason": {
+            "en": "You belong to a group the scheme covers (BPL, SC/ST, or a woman with disability).",
+            "hi": "आप योजना के लक्षित वर्ग में हैं (BPL, SC/ST या दिव्यांग महिला)।",
+            "mr": "तुम्ही योजनेच्या लक्ष्य गटात आहात (BPL, SC/ST किंवा दिव्यांग महिला)."
+          },
+          "onFail": "maybe"
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "isGovernmentEmployee",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Women in regular government or PSU jobs (with paid maternity leave) are not eligible.",
+            "hi": "नियमित सरकारी या PSU नौकरी वाली महिलाएं (सवेतन मातृत्व अवकाश वाली) पात्र नहीं हैं।",
+            "mr": "नियमित सरकारी किंवा PSU नोकरीतील महिला (सवेतन प्रसूती रजा असलेल्या) पात्र नाहीत."
+          }
+        }
+      ],
+      "notes": {
+        "en": "For the first child, or the second child only if it is a girl. Other groups also qualify (for example e-Shram or MGNREGS card holders); confirm at your Anganwadi centre.",
+        "hi": "पहले बच्चे के लिए, या दूसरे बच्चे के लिए केवल अगर वह बेटी हो। अन्य वर्ग भी पात्र हैं (जैसे ई-श्रम या मनरेगा कार्डधारक); आंगनवाड़ी केंद्र पर पुष्टि करें।",
+        "mr": "पहिल्या अपत्यासाठी, किंवा दुसरे अपत्य मुलगी असेल तरच. इतर गटही पात्र आहेत (उदा. ई-श्रम किंवा मनरेगा कार्डधारक); अंगणवाडी केंद्रात खात्री करा."
+      },
+      "documents": {
+        "en": [
+          "Mother and Child Protection (MCP) card",
+          "Aadhaar card",
+          "Aadhaar-linked bank or post office account",
+          "Proof of eligibility (ration card, caste or disability certificate)"
+        ],
+        "hi": [
+          "मातृ एवं शिशु सुरक्षा (MCP) कार्ड",
+          "आधार कार्ड",
+          "आधार से जुड़ा बैंक या डाकघर खाता",
+          "पात्रता का प्रमाण (राशन कार्ड, जाति या दिव्यांगता प्रमाणपत्र)"
+        ],
+        "mr": [
+          "माता व बाल संरक्षण (MCP) कार्ड",
+          "आधार कार्ड",
+          "आधारशी जोडलेले बँक किंवा पोस्ट खाते",
+          "पात्रतेचा पुरावा (रेशन कार्ड, जात किंवा अपंगत्व प्रमाणपत्र)"
+        ]
+      },
+      "sources": [
+        "https://www.myscheme.gov.in/schemes/pmmvy",
+        "https://vikaspedia.in/social-welfare/women-and-child-development/women-development-1/pradhan-mantri-matru-vandana-yojana"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "jsy",
+      "name": {
+        "en": "Janani Suraksha Yojana (cash for hospital delivery)",
+        "hi": "जननी सुरक्षा योजना (अस्पताल में प्रसव पर नकद)",
+        "mr": "जननी सुरक्षा योजना (रुग्णालयात प्रसूतीसाठी रोख)"
+      },
+      "ministry": "Ministry of Health and Family Welfare",
+      "benefit": {
+        "en": "Cash for delivering in a government or accredited hospital: ₹1,400 rural / ₹1,000 urban in low-performing states, ₹700 rural / ₹600 urban elsewhere.",
+        "hi": "सरकारी या मान्यता प्राप्त अस्पताल में प्रसव पर नकद: कम प्रदर्शन वाले राज्यों में ग्रामीण ₹1,400 / शहरी ₹1,000, अन्य राज्यों में ग्रामीण ₹700 / शहरी ₹600।",
+        "mr": "सरकारी किंवा मान्यताप्राप्त रुग्णालयात प्रसूतीसाठी रोख: कमी कामगिरीच्या राज्यांत ग्रामीण ₹1,400 / शहरी ₹1,000, इतर राज्यांत ग्रामीण ₹700 / शहरी ₹600."
+      },
+      "officialUrl": "https://nhm.gov.in/",
+      "rules": [
+        {
+          "field": "gender",
+          "op": "equals",
+          "value": "female",
+          "reason": {
+            "en": "The scheme is for women.",
+            "hi": "यह योजना महिलाओं के लिए है।",
+            "mr": "ही योजना महिलांसाठी आहे."
+          }
+        },
+        {
+          "field": "isPregnantOrLactating",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You are pregnant.",
+            "hi": "आप गर्भवती हैं।",
+            "mr": "तुम्ही गर्भवती आहात."
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "field": "state",
+              "op": "in",
+              "value": [
+                "Assam",
+                "Bihar",
+                "Chhattisgarh",
+                "Jharkhand",
+                "Jammu and Kashmir",
+                "Ladakh",
+                "Madhya Pradesh",
+                "Odisha",
+                "Rajasthan",
+                "Uttar Pradesh",
+                "Uttarakhand"
+              ],
+              "reason": {
+                "en": "You live in a low-performing state, where all pregnant women qualify.",
+                "hi": "आप कम प्रदर्शन वाले राज्य में रहती हैं, जहां सभी गर्भवती महिलाएं पात्र हैं।",
+                "mr": "तुम्ही कमी कामगिरीच्या राज्यात राहता, जिथे सर्व गर्भवती महिला पात्र आहेत."
+              }
+            },
+            {
+              "field": "rationCardType",
+              "op": "in",
+              "value": [
+                "BPL",
+                "PHH",
+                "AAY"
+              ],
+              "reason": {
+                "en": "Your household is below the poverty line (BPL/priority/Antyodaya ration card).",
+                "hi": "आपका परिवार गरीबी रेखा से नीचे है (BPL/प्राथमिकता/अंत्योदय राशन कार्ड)।",
+                "mr": "तुमचे कुटुंब दारिद्र्यरेषेखाली आहे (BPL/प्राधान्य/अंत्योदय रेशन कार्ड)."
+              }
+            },
+            {
+              "field": "socialCategory",
+              "op": "in",
+              "value": [
+                "SC",
+                "ST"
+              ],
+              "reason": {
+                "en": "You belong to a Scheduled Caste or Scheduled Tribe.",
+                "hi": "आप अनुसूचित जाति या जनजाति से हैं।",
+                "mr": "तुम्ही अनुसूचित जाती किंवा जमातीचे आहात."
+              }
+            }
+          ],
+          "reason": {
+            "en": "You live in a low-performing state, or you are BPL, SC or ST.",
+            "hi": "आप कम प्रदर्शन वाले राज्य में हैं, या BPL, SC या ST हैं।",
+            "mr": "तुम्ही कमी कामगिरीच्या राज्यात आहात, किंवा BPL, SC किंवा ST आहात."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Low-performing states: Assam, Bihar, Chhattisgarh, Jharkhand, Jammu and Kashmir, Ladakh, Madhya Pradesh, Odisha, Rajasthan, Uttar Pradesh, Uttarakhand.",
+        "hi": "कम प्रदर्शन वाले राज्य: असम, बिहार, छत्तीसगढ़, झारखंड, जम्मू-कश्मीर, लद्दाख, मध्य प्रदेश, ओडिशा, राजस्थान, उत्तर प्रदेश, उत्तराखंड।",
+        "mr": "कमी कामगिरीची राज्ये: आसाम, बिहार, छत्तीसगड, झारखंड, जम्मू-काश्मीर, लडाख, मध्य प्रदेश, ओडिशा, राजस्थान, उत्तर प्रदेश, उत्तराखंड."
+      },
+      "documents": {
+        "en": [
+          "MCP card",
+          "Aadhaar card",
+          "BPL or SC/ST certificate (outside low-performing states)",
+          "Bank account"
+        ],
+        "hi": [
+          "MCP कार्ड",
+          "आधार कार्ड",
+          "BPL या SC/ST प्रमाणपत्र (अन्य राज्यों में)",
+          "बैंक खाता"
+        ],
+        "mr": [
+          "MCP कार्ड",
+          "आधार कार्ड",
+          "BPL किंवा SC/ST प्रमाणपत्र (इतर राज्यांत)",
+          "बँक खाते"
+        ]
+      },
+      "sources": [
+        "https://eparlib.sansad.in/bitstream/123456789/2987297/1/AU4224_tKDJ2x.pdf",
+        "https://eparlib.nic.in/bitstream/123456789/973738/1/AU1031.pdf"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "ssy",
+      "name": {
+        "en": "Sukanya Samriddhi Yojana (savings for daughters)",
+        "hi": "सुकन्या समृद्धि योजना (बेटियों के लिए बचत)",
+        "mr": "सुकन्या समृद्धी योजना (मुलींसाठी बचत)"
+      },
+      "ministry": "Ministry of Finance",
+      "benefit": {
+        "en": "A high-interest, tax-free savings account for a daughter under 10. Deposit ₹250 to ₹1.5 lakh a year.",
+        "hi": "10 वर्ष से कम आयु की बेटी के लिए ऊंचे ब्याज वाला कर-मुक्त बचत खाता। ₹250 से ₹1.5 लाख प्रति वर्ष जमा करें।",
+        "mr": "10 वर्षांखालील मुलीसाठी जास्त व्याजाचे करमुक्त बचत खाते. वर्षाला ₹250 ते ₹1.5 लाख भरा."
+      },
+      "officialUrl": "https://www.indiapost.gov.in/",
+      "rules": [
+        {
+          "field": "numberOfDaughtersUnder10",
+          "op": "greaterThanOrEqual",
+          "value": 1,
+          "reason": {
+            "en": "You have a daughter below 10 years of age.",
+            "hi": "आपकी 10 वर्ष से कम आयु की बेटी है।",
+            "mr": "तुम्हाला 10 वर्षांखालील मुलगी आहे."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Up to two daughters per family (more for twins or triplets). Open at a post office or authorised bank.",
+        "hi": "प्रति परिवार दो बेटियों तक (जुड़वां/तीन होने पर अधिक)। डाकघर या अधिकृत बैंक में खोलें।",
+        "mr": "प्रति कुटुंब दोन मुलींपर्यंत (जुळ्या/तिळ्यांसाठी अधिक). पोस्ट ऑफिस किंवा अधिकृत बँकेत उघडा."
+      },
+      "documents": {
+        "en": [
+          "Daughter's birth certificate",
+          "Parent's ID and address proof"
+        ],
+        "hi": [
+          "बेटी का जन्म प्रमाणपत्र",
+          "माता-पिता का पहचान और पता प्रमाण"
+        ],
+        "mr": [
+          "मुलीचा जन्म दाखला",
+          "पालकांचा ओळख व पत्ता पुरावा"
+        ]
+      },
+      "sources": [
+        "https://en.vikaspedia.in/viewcontent/schemesall/schemes-for-child/schemes-for-girl-child/sukanya-samriddhi-scheme"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-vishwakarma",
+      "name": {
+        "en": "PM Vishwakarma (support for traditional artisans)",
+        "hi": "पीएम विश्वकर्मा (पारंपरिक कारीगरों के लिए)",
+        "mr": "पीएम विश्वकर्मा (पारंपरिक कारागिरांसाठी)"
+      },
+      "ministry": "Ministry of MSME",
+      "benefit": {
+        "en": "Skill training with ₹500 a day stipend, a ₹15,000 toolkit grant, and collateral-free loans of ₹1 lakh and then ₹2 lakh.",
+        "hi": "₹500 प्रतिदिन वजीफे के साथ कौशल प्रशिक्षण, ₹15,000 टूलकिट अनुदान, और बिना गारंटी ₹1 लाख फिर ₹2 लाख का ऋण।",
+        "mr": "दररोज ₹500 विद्यावेतनासह कौशल्य प्रशिक्षण, ₹15,000 टूलकिट अनुदान, आणि तारणाशिवाय ₹1 लाख व नंतर ₹2 लाख कर्ज."
+      },
+      "officialUrl": "https://pmvishwakarma.gov.in/",
+      "rules": [
+        {
+          "field": "isTraditionalArtisan",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You work in one of the 18 traditional trades (carpenter, potter, tailor, blacksmith and others).",
+            "hi": "आप 18 पारंपरिक व्यवसायों में से एक में काम करते हैं (बढ़ई, कुम्हार, दर्जी, लोहार आदि)।",
+            "mr": "तुम्ही 18 पारंपरिक व्यवसायांपैकी एकात काम करता (सुतार, कुंभार, शिंपी, लोहार इ.)."
+          }
+        },
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        }
+      ],
+      "exclusions": [
+        {
+          "field": "isGovernmentEmployee",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "Government employees (and in some schemes their families) are not eligible.",
+            "hi": "सरकारी कर्मचारी (और कुछ योजनाओं में उनके परिवार) पात्र नहीं हैं।",
+            "mr": "सरकारी कर्मचारी (आणि काही योजनांमध्ये त्यांचे कुटुंब) पात्र नाहीत."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Only one member per family (husband, wife, unmarried children). Not for those who took PMEGP, PM SVANidhi or Mudra loans in the past 5 years, unless fully repaid.",
+        "hi": "प्रति परिवार केवल एक सदस्य (पति, पत्नी, अविवाहित बच्चे)। पिछले 5 वर्षों में PMEGP, पीएम स्वनिधि या मुद्रा ऋण लिया हो तो नहीं, जब तक पूरा चुकाया न हो।",
+        "mr": "प्रति कुटुंब फक्त एक सदस्य (पती, पत्नी, अविवाहित मुले). गेल्या 5 वर्षांत PMEGP, पीएम स्वनिधी किंवा मुद्रा कर्ज घेतले असल्यास नाही, पूर्ण फेडले नसल्यास."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar card",
+          "Mobile number",
+          "Bank account",
+          "Ration card"
+        ],
+        "hi": [
+          "आधार कार्ड",
+          "मोबाइल नंबर",
+          "बैंक खाता",
+          "राशन कार्ड"
+        ],
+        "mr": [
+          "आधार कार्ड",
+          "मोबाईल नंबर",
+          "बँक खाते",
+          "रेशन कार्ड"
+        ]
+      },
+      "sources": [
+        "https://myscheme.gov.in/schemes/pmv",
+        "https://nsdcindia.org/pmvishwakarma.html"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "pm-svanidhi",
+      "name": {
+        "en": "PM SVANidhi (loans for street vendors)",
+        "hi": "पीएम स्वनिधि (रेहड़ी-पटरी विक्रेताओं के लिए ऋण)",
+        "mr": "पीएम स्वनिधी (फेरीवाल्यांसाठी कर्ज)"
+      },
+      "ministry": "Ministry of Housing and Urban Affairs",
+      "benefit": {
+        "en": "Collateral-free working capital loans of ₹15,000, then ₹25,000, then ₹50,000, with a 7% interest subsidy and a UPI RuPay credit card after the second loan.",
+        "hi": "बिना गारंटी कार्यशील पूंजी ऋण ₹15,000, फिर ₹25,000, फिर ₹50,000, 7% ब्याज सब्सिडी के साथ, और दूसरा ऋण चुकाने पर UPI रुपे क्रेडिट कार्ड।",
+        "mr": "तारणाशिवाय खेळत्या भांडवलाचे कर्ज ₹15,000, नंतर ₹25,000, नंतर ₹50,000, 7% व्याज अनुदानासह, आणि दुसरे कर्ज फेडल्यावर UPI रुपे क्रेडिट कार्ड."
+      },
+      "officialUrl": "https://pmsvanidhi.mohua.gov.in/",
+      "rules": [
+        {
+          "field": "isStreetVendor",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You are a street vendor.",
+            "hi": "आप रेहड़ी-पटरी विक्रेता हैं।",
+            "mr": "तुम्ही फेरीवाले आहात."
+          }
+        },
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        }
+      ],
+      "notes": {
+        "en": "You need a Certificate of Vending, vendor ID card or Letter of Recommendation from your Urban Local Body. Vendors from peri-urban areas who sell within city limits are also covered.",
+        "hi": "शहरी स्थानीय निकाय से वेंडिंग प्रमाणपत्र, विक्रेता पहचान पत्र या अनुशंसा पत्र चाहिए। शहर सीमा में बेचने वाले आसपास के क्षेत्रों के विक्रेता भी शामिल हैं।",
+        "mr": "नागरी स्थानिक स्वराज्य संस्थेकडून विक्री प्रमाणपत्र, विक्रेता ओळखपत्र किंवा शिफारसपत्र आवश्यक आहे. शहर हद्दीत विक्री करणारे आसपासच्या भागातील विक्रेतेही पात्र आहेत."
+      },
+      "documents": {
+        "en": [
+          "Certificate of Vending, vendor ID or Letter of Recommendation",
+          "Aadhaar card",
+          "Bank account"
+        ],
+        "hi": [
+          "वेंडिंग प्रमाणपत्र, विक्रेता पहचान पत्र या अनुशंसा पत्र",
+          "आधार कार्ड",
+          "बैंक खाता"
+        ],
+        "mr": [
+          "विक्री प्रमाणपत्र, विक्रेता ओळखपत्र किंवा शिफारसपत्र",
+          "आधार कार्ड",
+          "बँक खाते"
+        ]
+      },
+      "sources": [
+        "https://www.mohua.gov.in/static/uploads/2026/07/d8d54098c59ba07acbdc2fc48e02d635.pdf",
+        "https://pib.gov.in/PressReleasePage.aspx?PRID=2288503"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    },
+    {
+      "id": "stand-up-india",
+      "name": {
+        "en": "Stand-Up India (business loans for SC/ST and women)",
+        "hi": "स्टैंड-अप इंडिया (SC/ST और महिलाओं के लिए व्यवसाय ऋण)",
+        "mr": "स्टँड-अप इंडिया (SC/ST व महिलांसाठी व्यवसाय कर्ज)"
+      },
+      "ministry": "Department of Financial Services",
+      "benefit": {
+        "en": "Bank loans from ₹10 lakh to ₹1 crore to start a new business in manufacturing, services, trading or farm-allied activities.",
+        "hi": "विनिर्माण, सेवा, व्यापार या कृषि-संबद्ध क्षेत्र में नया व्यवसाय शुरू करने के लिए ₹10 लाख से ₹1 करोड़ तक बैंक ऋण।",
+        "mr": "उत्पादन, सेवा, व्यापार किंवा शेतीपूरक क्षेत्रात नवीन व्यवसाय सुरू करण्यासाठी ₹10 लाख ते ₹1 कोटी बँक कर्ज."
+      },
+      "officialUrl": "https://www.standupmitra.in/",
+      "rules": [
+        {
+          "field": "age",
+          "op": "greaterThanOrEqual",
+          "value": 18,
+          "reason": {
+            "en": "You are at least 18 years old.",
+            "hi": "आपकी उम्र कम से कम 18 वर्ष है।",
+            "mr": "तुमचे वय किमान 18 वर्षे आहे."
+          }
+        },
+        {
+          "field": "wantsToStartBusiness",
+          "op": "equals",
+          "value": true,
+          "reason": {
+            "en": "You want to start a new business.",
+            "hi": "आप नया व्यवसाय शुरू करना चाहते हैं।",
+            "mr": "तुम्हाला नवीन व्यवसाय सुरू करायचा आहे."
+          }
+        },
+        {
+          "anyOf": [
+            {
+              "field": "gender",
+              "op": "equals",
+              "value": "female",
+              "reason": {
+                "en": "The scheme is for women.",
+                "hi": "यह योजना महिलाओं के लिए है।",
+                "mr": "ही योजना महिलांसाठी आहे."
+              }
+            },
+            {
+              "field": "socialCategory",
+              "op": "in",
+              "value": [
+                "SC",
+                "ST"
+              ],
+              "reason": {
+                "en": "You belong to a Scheduled Caste or Scheduled Tribe.",
+                "hi": "आप अनुसूचित जाति या जनजाति से हैं।",
+                "mr": "तुम्ही अनुसूचित जाती किंवा जमातीचे आहात."
+              }
+            }
+          ],
+          "reason": {
+            "en": "You are a woman, or belong to SC or ST.",
+            "hi": "आप महिला हैं, या SC या ST से हैं।",
+            "mr": "तुम्ही महिला आहात, किंवा SC किंवा ST आहात."
+          }
+        }
+      ],
+      "notes": {
+        "en": "Only for a first-time (greenfield) business. At least 51% ownership must be with SC/ST or women. You must not be a defaulter with any bank.",
+        "hi": "केवल पहली बार (ग्रीनफील्ड) व्यवसाय के लिए। कम से कम 51% हिस्सेदारी SC/ST या महिलाओं की होनी चाहिए। किसी बैंक के डिफॉल्टर नहीं होने चाहिए।",
+        "mr": "फक्त पहिल्यांदाच्या (ग्रीनफील्ड) व्यवसायासाठी. किमान 51% मालकी SC/ST किंवा महिलांकडे असावी. कोणत्याही बँकेचे थकबाकीदार नसावे."
+      },
+      "documents": {
+        "en": [
+          "Aadhaar and PAN",
+          "Caste certificate (if SC/ST)",
+          "Project report",
+          "Address proof"
+        ],
+        "hi": [
+          "आधार और PAN",
+          "जाति प्रमाणपत्र (SC/ST हो तो)",
+          "परियोजना रिपोर्ट",
+          "पता प्रमाण"
+        ],
+        "mr": [
+          "आधार व PAN",
+          "जात प्रमाणपत्र (SC/ST असल्यास)",
+          "प्रकल्प अहवाल",
+          "पत्ता पुरावा"
+        ]
+      },
+      "sources": [
+        "https://myscheme.gov.in/schemes/sui",
+        "https://sbi.co.in/web/get-business-product-information/stand-up-india"
+      ],
+      "statesApplicable": [
+        "ALL"
+      ],
+      "exclusions": [],
+      "lastChecked": "2026-12-19"
+    }
+  ]
+}

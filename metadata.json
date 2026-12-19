@@ -1,0 +1,11 @@
+{
+  "name": "Sarkari Saathi",
+  "description": "A voice-first assistant helping Indian citizens find government welfare schemes they qualify for, understand why in Hindi, Marathi, or English, and prepare an application checklist.",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

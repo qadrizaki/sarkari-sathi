@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #13203A;
+  --color-navy-soft: #1E3259;
+  --color-saffron: #E8833A;
+  --color-saffron-deep: #C4631F;
+  --color-saffron-tint: #FCEFE4;
+  --color-canvas: #FAF7F0;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1ECE1;
+  --color-border-warm: #E0D7C5;
+  --color-ink-muted: #4A5568;
+  --color-eligible: #1E5F3E;
+  --color-eligible-bg: #EAF4EE;
+  --color-maybe: #7A4B08;
+  --color-maybe-bg: #FDF3DF;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FAF7F0;
+    color: #13203A;
+    font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #FAF7F0;
+    color: #13203A;
+    overflow-x: hidden;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid #E8833A;
+    outline-offset: 2px;
+  }
+}
+
+.font-devanagari {
+  font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Active microphone listening animations (strictly used when mic is on) */
+@keyframes mic-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes mic-bar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-mic-ripple {
+  animation: mic-ripple 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-mic-ripple-delayed {
+  animation: mic-ripple 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
+}
+
+.animate-mic-bar {
+  transform-origin: center;
+  animation: mic-bar 0.85s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mic-ripple,
+  .animate-mic-ripple-delayed,
+  .animate-mic-bar {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #CCCCCC !important;
+  }
+}
